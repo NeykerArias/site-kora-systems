@@ -70,3 +70,10 @@ body.is-internal .page-transition{animation:page-in .55s cubic-bezier(.76,0,.24,
 body.is-internal main{animation:main-in .55s ease both}
 @keyframes main-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.page-transition{display:none}body.is-internal main{animation:none}}
+/* Auditoria visual desktop/mobile */
+.mobile-menu{visibility:hidden;opacity:0;overflow:hidden;pointer-events:none}
+.mobile-menu.open{visibility:visible;opacity:1;pointer-events:auto}
+.contact-layout{padding-inline:72px}
+.morph-square{max-height:560px;justify-self:end;width:min(560px,100%)}
+@media(max-width:1280px){.nav{gap:18px;font-size:.86rem}.header-actions .pill{padding:13px 17px}}
+@media(max-width:640px){.contact-layout{padding-inline:18px}.morph-square{max-height:390px}.industry-tabs{padding-top:8px}}
