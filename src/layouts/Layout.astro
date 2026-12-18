@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+const { title, description, active = '' } = Astro.props;
+const links = [['/','Início'],['/servicos','Soluções'],['/sobre','A KORA'],['/contato','Contato']];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title><meta name="description" content={description} />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='%233B82F6' stroke-width='8'/><circle cx='50' cy='50' r='10' fill='%2329B6FF'/></svg>" />
+</head>
+<body>
+<div class="demo-bar">Demonstração criada pela ARIAS Tecnologia · o site final fica no domínio da empresa</div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="preloader" aria-hidden="true"><p>Humanos decidem.</p><span class="pct">0%</span><span class="bar"></span></div>
+<header class="header" id="site-header">
+ <div class="header-inner">
+  <a class="brand" href="/" aria-label="KORA Systems - início"><span class="brand-mark">K</span><span>KORA<small>SOFTWARE · IA · PRODUTO</small></span></a>
+  <nav class="nav" aria-label="Navegação principal">
+   {links.map(([href,label]) => <div class="nav-item"><a class={active===href?'active':''} href={href}>{label}</a>
+    {href==='/servicos' && <div class="mega">
+      <div><h3>[ CONSTRUIR ]</h3><a href="/servicos">Software sob medida <span>↗</span></a><a href="/servicos">Produto digital <span>↗</span></a></div>
+      <div><h3>[ AUTOMATIZAR ]</h3><a href="/servicos">Agentes de IA <span>↗</span></a><a href="/servicos">Operação comercial <span>↗</span></a></div>
+      <div><h3>[ VALIDAR ]</h3><a href="/servicos">Protótipo testável <span>↗</span></a><a href="/servicos">Roadmap técnico <span>↗</span></a></div>
+      <div><h3>[ EVOLUIR ]</h3><a href="/sobre">Método KORA <span>↗</span></a><a href="/contato">Iniciar Teste Gratuito <span>↗</span></a></div>
+    </div>}
+   </div>)}
+  </nav>
+  <div class="header-actions"><a class="pill white" href="/contato"><span class="dot"></span>Iniciar Teste Gratuito <span class="arrow">↗</span></a></div>
+  <button id="menu-button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+ </div>
+</header>
+<div id="mobile-menu" class="mobile-menu">{links.map(([href,label])=><a href={href}>{label}</a>)}<a href="/contato">Iniciar Teste Gratuito ↗</a></div>
+<slot />
+<footer class="footer">
+ <div class="shell footer-grid">
+  <div class="footer-cell"><a class="brand" href="/"><span class="brand-mark">K</span><span>KORA<small>SOFTWARE · IA · PRODUTO</small></span></a><h2>Menos chute.<br>Mais produto.</h2><p>Software com julgamento humano e velocidade de máquina.</p></div>
+  <a class="footer-cell" href="/servicos"><h3>[ SOLUÇÕES ]</h3><p>Software sob medida<br>Agentes de IA<br>Produto digital<br>Automação comercial</p></a>
+  <a class="footer-cell" href="/sobre"><h3>[ A KORA ]</h3><p>Método<br>Equipe sênior<br>Princípios<br>Alcance global</p></a>
+  <a class="footer-cell" href="/contato"><h3>[ COMEÇAR ]</h3><p>Iniciar Teste Gratuito<br>Enviar um brief<br>Falar com a KORA<br>ariastecnologias@gmail.com</p></a>
+ </div>
+ <div class="shell footer-bottom"><span>KORA SYSTEMS — EMPRESA FICTÍCIA</span><span>Prévia criada pela ARIAS Tecnologia · ariastecnologias@gmail.com</span></div>
+</footer>
+<script>import '../scripts/main.js';</script>
+</body></html>
