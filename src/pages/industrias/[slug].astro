@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import { industries } from '../../data/catalog';
+export function getStaticPaths(){return industries.map(item=>({params:{slug:item.slug},props:{item}}));}
+const {item}=Astro.props;
+---
+<Layout title={`${item.title} | KORA Systems`} description={`Software, IA e produto para ${item.title}.`} active="/industrias">
+<main class="industry-dark" data-theme="dark"><div class="shell">
+<nav class="industry-tabs">{industries.map(x=><a class={x.slug===item.slug?'active':''} href={`/industrias/${x.slug}`}>{x.title}</a>)}</nav>
+<div class="industry-hero"><div><p class="eyebrow">[ INDÚSTRIA / {String(item.index).padStart(2,'0')} ]</p><h1>{item.title}</h1></div><div><p class="lead">Produto digital para operações que não podem depender de planilha, memória e retrabalho. Começamos pelo processo que mais trava o crescimento.</p><div class="hero-actions"><button class="pill white" data-open-modal="brief"><span class="dot"></span>Enviar um brief <span class="arrow">↗</span></button><a class="pill outline" href="/solucoes">Ver soluções</a></div></div></div>
+<div class="logo-row"><span>OPERAÇÃO</span><span>DADOS</span><span>IA</span><span>PRODUTO</span><span>CRESCIMENTO</span></div><div class="pixel-band"></div>
+<section class="detail-section"><p class="eyebrow">[ TRABALHOS SELECIONADOS ]</p><ul class="hair-list dark-list"><li>Portal operacional sob medida <span>SOFTWARE</span></li><li>Agente de atendimento com transferência humana <span>IA</span></li><li>Automação de follow-up e tarefas <span>OPERAÇÃO</span></li></ul></section>
+<div class="two-col"><section><p class="eyebrow">[ O QUE SABEMOS ]</p><h2>Processo real<br>antes do prompt.</h2><p class="lead">Mapeamos exceções, responsáveis e dados antes de automatizar qualquer decisão.</p></section><section><p class="eyebrow">[ O QUE DÁ ERRADO / O QUE FAZEMOS ]</p><ul class="hair-list dark-list"><li>Ferramenta que quase serve <span>→ sob medida</span></li><li>IA sem limite <span>→ regras claras</span></li><li>Dado sem ação <span>→ próximo passo</span></li></ul></section></div>
+<section class="detail-section"><p class="eyebrow">[ CAPACIDADES ]</p><div class="chip-row dark-chips"><span>Estratégia</span><span>UX/UI</span><span>Software</span><span>Agentes de IA</span><span>Dados</span><span>Suporte</span></div></section>
+</div><FinalCTA/></main></Layout>

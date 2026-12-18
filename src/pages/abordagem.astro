@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import { stages } from '../data/catalog';
+---
+<Layout title="Abordagem | KORA Systems" description="Método KORA: pessoas decidem, máquinas aceleram." active="/abordagem">
+<main><section class="section light page-top" data-theme="light"><div class="shell approach-grid"><div><p class="eyebrow">[ ABORDAGEM ]</p><h1 class="serif-title">Clareza em<br>cada órbita.</h1><p class="lead">Oito estágios, um responsável humano e evidência em cada passagem.</p></div><div class="diagonal-panel"><img src="/images/kora-hero.png" alt="Equipe KORA"><span>01 / DECIDIR</span><span>02 / CONSTRUIR</span><span>03 / MEDIR</span></div></div></section>
+<section class="section light" data-theme="light" style="padding-top:20px"><div class="shell"><div class="orbit-diagram">{stages.map((s,i)=><span style={`transform:rotate(${i*45}deg) translateY(-230px) translateX(-50%)`}>{s}</span>)}<img src="/images/kora-orbital.png" alt="Diagrama orbital KORA"></div>
+<div class="method-list">{stages.map((s,i)=><article class="method-row reveal"><span>{String(i+1).padStart(2,'0')}</span><h2>{s}</h2><p>Etapa com entrada, saída e decisão registradas antes de avançar.</p></article>)}</div></div></section><FinalCTA/></main></Layout>

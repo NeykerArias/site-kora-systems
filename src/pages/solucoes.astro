@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import { solutions, stages } from '../data/catalog';
+const groups=['MOLDAR','VALIDAR','CONSTRUIR','OPERAR'];
+---
+<Layout title="Soluções | KORA Systems" description="Soluções KORA para moldar, validar, construir e operar produtos digitais." active="/solucoes">
+<main><section class="inner-hero" data-theme="dark"><div class="shell morph-grid"><div><p class="eyebrow">[ SOLUÇÕES ]</p><h1>Do sinal<br><em>ao crescimento.</em></h1><p>Escolha a etapa em que seu produto está. Cada solução entrega um próximo passo claro.</p></div><div class="morph-square"><img src="/images/kora-orbital.png" alt="Órbita KORA"></div></div></section>
+<section class="section light" data-theme="light"><div class="shell"><div class="stage-orbit-index">{stages.map((s,i)=><span style={`transform:rotate(${i*45}deg) translateY(-190px) translateX(-50%)`}>{s}</span>)}<img src="/images/kora-orbital.png" alt=""></div>
+{groups.map(group=><div class="catalog-group"><p class="eyebrow">[ {group} ]</p><div class="catalog-grid">{solutions.filter(x=>x.stage===group).map(x=><a href={`/solucoes/${x.slug}`}><span>{String(x.index).padStart(2,'0')}</span><h2>{x.title}</h2><b>↗</b></a>)}</div></div>)}
+</div></section><FinalCTA/></main></Layout>

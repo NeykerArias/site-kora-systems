@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 const { title, description, active = '' } = Astro.props;
-const links = [['/','Início'],['/servicos','Soluções'],['/sobre','A KORA'],['/contato','Contato']];
+const links = [['/','Início'],['/servicos','Serviços'],['/solucoes','Soluções'],['/industrias','Indústrias'],['/abordagem','Abordagem'],['/sobre','A KORA'],['/precos','Preços'],['/contato','Contato']];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -20,10 +20,10 @@ const links = [['/','Início'],['/servicos','Soluções'],['/sobre','A KORA'],['
   <nav class="nav" aria-label="Navegação principal">
    {links.map(([href,label]) => <div class="nav-item"><a class={active===href?'active':''} href={href}>{label}</a>
     {href==='/servicos' && <div class="mega">
-      <div><h3>[ CONSTRUIR ]</h3><a href="/servicos">Software sob medida <span>↗</span></a><a href="/servicos">Produto digital <span>↗</span></a></div>
-      <div><h3>[ AUTOMATIZAR ]</h3><a href="/servicos">Agentes de IA <span>↗</span></a><a href="/servicos">Operação comercial <span>↗</span></a></div>
-      <div><h3>[ VALIDAR ]</h3><a href="/servicos">Protótipo testável <span>↗</span></a><a href="/servicos">Roadmap técnico <span>↗</span></a></div>
-      <div><h3>[ EVOLUIR ]</h3><a href="/sobre">Método KORA <span>↗</span></a><a href="/contato">Iniciar Teste Gratuito <span>↗</span></a></div>
+      <div><h3>[ CONSTRUIR ]</h3><a href="/servicos/desenvolvimento-web-mobile">Software sob medida <span>↗</span></a><a href="/solucoes/mvp">Produto digital <span>↗</span></a></div>
+      <div><h3>[ AUTOMATIZAR ]</h3><a href="/servicos/ia-e-automacao">Agentes de IA <span>↗</span></a><a href="/solucoes/agentes-ia-automacao">Automação comercial <span>↗</span></a></div>
+      <div><h3>[ VALIDAR ]</h3><a href="/solucoes/validacao-de-ideia">Protótipo testável <span>↗</span></a><a href="/servicos/estrategia-de-produto">Roadmap técnico <span>↗</span></a></div>
+      <div><h3>[ EVOLUIR ]</h3><a href="/abordagem">Método KORA <span>↗</span></a><a href="/contato">Iniciar Teste Gratuito <span>↗</span></a></div>
     </div>}
    </div>)}
   </nav>
@@ -33,6 +33,9 @@ const links = [['/','Início'],['/servicos','Soluções'],['/sobre','A KORA'],['
 </header>
 <div id="mobile-menu" class="mobile-menu">{links.map(([href,label])=><a href={href}>{label}</a>)}<a href="/contato">Iniciar Teste Gratuito ↗</a></div>
 <slot />
+<div class="modal" id="modal-brief" role="dialog" aria-modal="true" aria-label="Enviar um brief"><button class="modal-close" data-close-modal aria-label="Fechar">×</button><div class="modal-split"><div class="modal-dark"><p class="eyebrow">[ BRIEF ]</p><h2>Conte o problema.</h2><div class="terminal" data-terminal><span>$ kora brief</span><span>aguardando contexto</span><span>humano revisa_</span></div></div><form id="brief-form" class="modal-form"><label>Nome<input name="nome" required></label><label>E-mail<input name="email" type="email" required></label><label>Preciso de</label><div class="chip-select"><button type="button" class="selected">Software</button><button type="button">Agente de IA</button><button type="button">Produto</button><button type="button">Automação</button></div><label>Brief<textarea name="brief" rows="4"></textarea></label><button class="pill black" type="submit"><span class="dot"></span>Enviar por e-mail <span class="arrow">↗</span></button></form><div class="pixel-side"></div></div></div>
+<div class="modal" id="modal-match" role="dialog" aria-modal="true" aria-label="Encontrar meu caminho"><button class="modal-close" data-close-modal aria-label="Fechar">×</button><div class="modal-split"><div class="modal-dark"><p class="eyebrow">[ MATCH KORA ]</p><h2>Qual caminho combina?</h2><div class="terminal" data-terminal><span id="match-terminal">$ kora match</span><span>7 perguntas rápidas</span><span>resultado imediato_</span></div></div><div class="modal-form quiz"><div class="quiz-progress"><span id="quiz-bar"></span></div><p class="mono" id="quiz-count">01 / 07</p><h3 id="quiz-question"></h3><div id="quiz-options"></div><p id="quiz-result" class="success hidden"></p></div><div class="pixel-side"></div></div></div>
+
 <footer class="footer">
  <div class="shell footer-grid">
   <div class="footer-cell"><a class="brand" href="/"><span class="brand-mark">K</span><span>KORA<small>SOFTWARE · IA · PRODUTO</small></span></a><h2>Menos chute.<br>Mais produto.</h2><p>Software com julgamento humano e velocidade de máquina.</p></div>
@@ -40,7 +43,7 @@ const links = [['/','Início'],['/servicos','Soluções'],['/sobre','A KORA'],['
   <a class="footer-cell" href="/sobre"><h3>[ A KORA ]</h3><p>Método<br>Equipe sênior<br>Princípios<br>Alcance global</p></a>
   <a class="footer-cell" href="/contato"><h3>[ COMEÇAR ]</h3><p>Iniciar Teste Gratuito<br>Enviar um brief<br>Falar com a KORA<br>ariastecnologias@gmail.com</p></a>
  </div>
- <div class="shell footer-bottom"><span>KORA SYSTEMS — EMPRESA FICTÍCIA</span><span>Prévia criada pela ARIAS Tecnologia · ariastecnologias@gmail.com</span></div>
+ <div class="shell footer-bottom"><span>KORA SYSTEMS — EMPRESA FICTÍCIA</span><span><a href="/termos">Termos</a> · <a href="/privacidade">Privacidade</a> · Prévia ARIAS Tecnologia · ariastecnologias@gmail.com</span></div>
 </footer>
 <script>import '../scripts/main.js';</script>
 </body></html>
