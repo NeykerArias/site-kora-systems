@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 const { title, description, active = '' } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 const links = [['/','Início'],['/servicos','Serviços'],['/solucoes','Soluções'],['/industrias','Indústrias'],['/abordagem','Abordagem'],['/sobre','A KORA'],['/precos','Preços'],['/contato','Contato']];
 ---
 <!doctype html>
@@ -10,10 +11,10 @@ const links = [['/','Início'],['/servicos','Serviços'],['/solucoes','Soluçõe
 <title>{title}</title><meta name="description" content={description} />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='%233B82F6' stroke-width='8'/><circle cx='50' cy='50' r='10' fill='%2329B6FF'/></svg>" />
 </head>
-<body>
+<body class={isHome ? "is-home" : "is-internal"}>
 <div class="demo-bar">Demonstração criada pela ARIAS Tecnologia · o site final fica no domínio da empresa</div>
 <div class="cursor-dot" aria-hidden="true"></div>
-<div class="preloader" aria-hidden="true"><p>Humanos decidem.</p><span class="pct">0%</span><span class="bar"></span></div>
+{isHome && <div class="preloader" aria-hidden="true"><p>Humanos decidem.</p><span class="pct">0%</span><span class="bar"></span></div>}
 <header class="header" id="site-header">
  <div class="header-inner">
   <a class="brand" href="/" aria-label="KORA Systems - início"><span class="brand-mark">K</span><span>KORA<small>SOFTWARE · IA · PRODUTO</small></span></a>
