@@ -61,3 +61,12 @@
 section:has(.orbit-diagram),section:has(.stage-orbit-index){overflow:hidden}
 
 body.is-internal .reveal{opacity:1;transform:none}
+
+.page-transition{position:fixed;inset:0;z-index:140;background:linear-gradient(90deg,#0b0b0b 0 92%,#29B6FF 92% 94%,#35D07F 94% 96%,#FF7AB6 96% 98%,#7C5CFF 98%);display:grid;place-items:center;color:#fff;font-family:"JetBrains Mono";letter-spacing:.35em;transform:translateX(-101%);pointer-events:none}
+body.is-internal .page-transition{animation:page-in .55s cubic-bezier(.76,0,.24,1) both}
+@keyframes page-in{from{transform:translateX(0)}to{transform:translateX(101%)}}
+.page-transition.leaving{animation:none;transform:translateX(-101%);transition:transform .38s cubic-bezier(.76,0,.24,1)}
+.page-transition.leaving.active{transform:translateX(0)}
+body.is-internal main{animation:main-in .55s ease both}
+@keyframes main-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page-transition{display:none}body.is-internal main{animation:none}}

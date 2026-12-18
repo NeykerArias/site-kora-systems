@@ -75,3 +75,8 @@ const quiz=[['O que mais trava hoje?',['Processo manual','Produto sem validaçã
 let qi=0;const qEl=$('#quiz-question'),oEl=$('#quiz-options'),cEl=$('#quiz-count'),bEl=$('#quiz-bar'),rEl=$('#quiz-result');
 function renderQuiz(){if(!qEl)return;if(qi>=quiz.length){qEl.textContent='Caminho recomendado';oEl.innerHTML='';cEl.textContent='07 / 07';bEl.style.width='100%';rEl.textContent='Comece por um diagnóstico curto e uma primeira entrega testável. Envie um brief para a KORA desenhar o caminho.';rEl.classList.remove('hidden');return;}const[q,opts]=quiz[qi];qEl.textContent=q;cEl.textContent=`${String(qi+1).padStart(2,'0')} / 07`;bEl.style.width=((qi+1)/7*100)+'%';oEl.innerHTML='';opts.forEach(opt=>{const btn=document.createElement('button');btn.textContent=opt;btn.onclick=()=>{qi++;const term=$('#match-terminal');if(term)term.textContent='$ resposta: '+opt;renderQuiz();};oEl.appendChild(btn);});}
 renderQuiz();
+
+// Transição suave entre páginas internas (preloader só na home)
+const transition=$('.page-transition');
+if(sessionStorage.getItem('kora-transition')==='1'){sessionStorage.removeItem('kora-transition');const preEl=$('.preloader');if(preEl)preEl.style.display='none';}
+$$('a[href^="/"]').forEach(link=>link.addEventListener('click',e=>{const href=link.getAttribute('href');if(!href||href.startsWith('/#')||link.target==='_blank'||e.metaKey||e.ctrlKey||reduce)return;if(href===location.pathname)return;e.preventDefault();sessionStorage.setItem('kora-transition','1');if(transition){transition.classList.add('leaving');requestAnimationFrame(()=>transition.classList.add('active'));setTimeout(()=>location.href=href,400);}else location.href=href;}));
