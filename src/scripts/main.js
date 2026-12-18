@@ -80,3 +80,14 @@ renderQuiz();
 const transition=$('.page-transition');
 if(sessionStorage.getItem('kora-transition')==='1'){sessionStorage.removeItem('kora-transition');const preEl=$('.preloader');if(preEl)preEl.style.display='none';}
 $$('a[href^="/"]').forEach(link=>link.addEventListener('click',e=>{const href=link.getAttribute('href');if(!href||href.startsWith('/#')||link.target==='_blank'||e.metaKey||e.ctrlKey||reduce)return;if(href===location.pathname)return;e.preventDefault();sessionStorage.setItem('kora-transition','1');if(transition){transition.classList.add('leaving');requestAnimationFrame(()=>transition.classList.add('active'));setTimeout(()=>location.href=href,400);}else location.href=href;}));
+
+// Upgrade sênior: imagens interativas no scrolling (clip + parallax) e reveals com blur
+try{
+ const els=document.querySelectorAll('img, .card, .panel, figure');
+ els.forEach(el=>{el.style.willChange='transform,clip-path'});
+ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('main img, .hero img, section img').forEach(img=>{
+   gsap.fromTo(img,{clipPath:'inset(10% 5% 10% 5%)',scale:1.14},{clipPath:'inset(0% 0% 0% 0%)',scale:1,ease:'none',scrollTrigger:{trigger:img,start:'top 96%',end:'top 42%',scrub:1}});});
+  document.querySelectorAll('h1,h2').forEach(h=>gsap.fromTo(h,{y:64,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1.15,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 92%'}}));
+ }
+}catch(e){}
