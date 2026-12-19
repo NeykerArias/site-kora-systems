@@ -1,16 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
-import { solutions, stages } from '../../data/catalog';
+import { solutions, stages, solutionDescriptions } from '../../data/catalog';
 export function getStaticPaths(){return solutions.map(item=>({params:{slug:item.slug},props:{item}}));}
 const {item}=Astro.props; const activeStage=item.stage==='MOLDAR'?3:item.stage==='VALIDAR'?2:item.stage==='CONSTRUIR'?4:5;
 const related=solutions.filter(x=>x.stage===item.stage&&x.slug!==item.slug).slice(0,3);
 ---
-<Layout title={`${item.title} | KORA Systems`} description={`${item.title}: solução KORA na etapa ${item.stage}.`} active="/solucoes">
-<main class="detail-light" data-theme="light"><div class="shell detail-grid">
+<Layout title={`${item.title} | KORA Systems`} description={solutionDescriptions[item.slug]} active="/solucoes">
+<main id="conteudo" tabindex="-1" class="detail-light" data-theme="light"><div class="shell detail-grid">
 <div><p class="breadcrumb">SOLUÇÕES / {item.stage} / {String(item.index).padStart(2,'0')}</p><h1>{item.title}</h1><p class="lead">Entrega focada para avançar sem construir o produto inteiro no escuro. Você vê o que entra, o que fica para depois e como o resultado será medido.</p>
 <section class="detail-section"><p class="eyebrow">[ O QUE VOCÊ RECEBE ]</p><ul class="hair-list"><li>Mapa do problema e das restrições <span>01</span></li><li>Entrega navegável ou funcional <span>02</span></li><li>Documentação do que foi decidido <span>03</span></li><li>Próximo passo recomendado <span>04</span></li></ul></section>
 <section class="detail-section"><p class="eyebrow">[ COMO FUNCIONA ]</p><ol class="number-steps"><li><b>01</b><span>Entender o contexto</span></li><li><b>02</b><span>Desenhar a menor entrega útil</span></li><li><b>03</b><span>Construir e testar</span></li><li><b>04</b><span>Medir e decidir</span></li></ol></section>
 <section class="detail-section"><p class="eyebrow">[ COMBINA COM ]</p><div class="related-grid">{related.map(x=><a href={`/solucoes/${x.slug}`}>{x.title}<span>↗</span></a>)}</div></section></div>
-<aside class="orbit-panel"><p class="eyebrow">[ JORNADA KORA ]</p><div class="mini-orbit">{stages.map((s,i)=><span class={i===activeStage?'active':''} style={`transform:rotate(${i*45}deg) translateY(-150px) translateX(-50%)`}>{s}</span>)}<img src="/images/kora-orbital.webp" alt="Órbita KORA"></div><div class="pixel-side"></div></aside>
+<aside class="orbit-panel"><p class="eyebrow">[ JORNADA KORA ]</p><div class="mini-orbit">{stages.map((s,i)=><span class={i===activeStage?'active':''} style={`transform:rotate(${i*45}deg) translateY(-150px) translateX(-50%)`}>{s}</span>)}<img src="/images/kora-orbital.webp" alt="Esfera orbital azul representando a jornada KORA" loading="lazy" decoding="async"></div><div class="pixel-side"></div></aside>
 </div><FinalCTA/></main></Layout>

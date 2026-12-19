@@ -6,7 +6,7 @@ const groups=['Pensar','Negócio','Construir','Operar'];
 const words='Serviços para decidir, construir e operar sem perder o controle.'.split(' ');
 ---
 <Layout title="Serviços | KORA Systems" description="Todos os serviços KORA: estratégia, design, software, IA, dados e operação." active="/servicos">
-<main><section class="section light page-top wave-section" data-theme="light"><div class="ghost-text">KORA</div><div class="shell"><p class="eyebrow">[ SERVIÇOS ]</p><h1 class="serif-title word-reveal">{words.map(w=><span>{w} </span>)}</h1><p class="lead" style="max-width:720px">Dezessete frentes, quatro movimentos. Entre em cada serviço para ver resultados, metodologia e condições.</p></div></section>
+<main id="conteudo" tabindex="-1"><section class="section light page-top wave-section" data-theme="light"><div class="ghost-text">KORA</div><div class="shell"><p class="eyebrow">[ SERVIÇOS ]</p><h1 class="serif-title word-reveal">{words.map(w=><span>{w} </span>)}</h1><p class="lead" style="max-width:720px">Dezessete frentes, quatro movimentos. Entre em cada serviço para ver resultados, metodologia e condições.</p></div></section>
 <section class="section light" data-theme="light" style="padding-top:20px"><div class="shell">
 {groups.map((group,i)=><article class={`stack-card ${i%2?'white':'black'}`}><span class="mono">{String(i+1).padStart(2,'0')} / {group.toUpperCase()}</span><h3>{group}</h3><ul class="hair-list">{services.filter(x=>x.group===group).map(x=><li><a href={`/servicos/${x.slug}`}>{x.title}</a><span>↗</span></li>)}</ul></article>)}
 </div></section><FinalCTA/></main></Layout>

@@ -1,12 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
-import { industries } from '../../data/catalog';
+import { industries, industryDescriptions } from '../../data/catalog';
 export function getStaticPaths(){return industries.map(item=>({params:{slug:item.slug},props:{item}}));}
 const {item}=Astro.props;
 ---
-<Layout title={`${item.title} | KORA Systems`} description={`Software, IA e produto para ${item.title}.`} active="/industrias">
-<main class="industry-dark" data-theme="dark"><div class="shell">
+<Layout title={`${item.title} | KORA Systems`} description={industryDescriptions[item.slug]} active="/industrias">
+<main id="conteudo" tabindex="-1" class="industry-dark" data-theme="dark"><div class="shell">
 <nav class="industry-tabs">{industries.map(x=><a class={x.slug===item.slug?'active':''} href={`/industrias/${x.slug}`}>{x.title}</a>)}</nav>
 <div class="industry-hero"><div><p class="eyebrow">[ SEGMENTO / {String(item.index).padStart(2,'0')} ]</p><h1>{item.title}</h1></div><div><p class="lead">Atendimento, agendamento e follow-up sem depender de memória, planilha e retrabalho. Começamos pela conversa que mais trava a operação.</p><div class="hero-actions"><button class="pill white" data-open-modal="brief"><span class="dot"></span>Enviar um brief <span class="arrow">↗</span></button><a class="pill outline" href="/solucoes">Ver soluções</a></div></div></div>
 <div class="logo-row"><span>OPERAÇÃO</span><span>DADOS</span><span>IA</span><span>PRODUTO</span><span>CRESCIMENTO</span></div><div class="pixel-band"></div>

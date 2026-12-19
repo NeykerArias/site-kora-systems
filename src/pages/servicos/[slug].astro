@@ -1,12 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
-import { services } from '../../data/catalog';
+import { services, serviceDescriptions } from '../../data/catalog';
 export function getStaticPaths(){return services.map(item=>({params:{slug:item.slug},props:{item}}));}
 const {item}=Astro.props;
 ---
-<Layout title={`${item.title} | KORA Systems`} description={`${item.title} com estratégia, design, engenharia e IA da KORA Systems.`} active="/servicos">
-<main class="detail-light" data-theme="light"><div class="shell detail-grid">
+<Layout title={`${item.title} | KORA Systems`} description={serviceDescriptions[item.slug]} active="/servicos">
+<main id="conteudo" tabindex="-1" class="detail-light" data-theme="light"><div class="shell detail-grid">
 <div><p class="breadcrumb">INÍCIO / SERVIÇOS / {item.group.toUpperCase()} / {String(item.index).padStart(2,'0')}</p><h1>{item.title}</h1><p class="lead">Um caminho claro para transformar {item.title.toLowerCase()} em resultado utilizável, com decisão humana, automação onde faz sentido e código no seu nome.</p>
 <section class="detail-section"><p class="eyebrow">[ RESULTADOS ]</p><ul class="hair-list"><li>Diagnóstico do processo atual <span>01</span></li><li>Roadmap priorizado por impacto <span>02</span></li><li>Protótipo ou primeira entrega testável <span>03</span></li><li>Métricas para decidir a próxima etapa <span>04</span></li></ul></section>
 <section class="method-black"><p class="eyebrow">[ METODOLOGIA ]</p><h2>Clareza antes<br>da velocidade.</h2><div class="chip-row"><span>Descobrir</span><span>Projetar</span><span>Construir</span><span>Medir</span><span>Evoluir</span></div></section>
