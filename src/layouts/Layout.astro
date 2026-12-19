@@ -2,7 +2,7 @@
 import '../styles/global.css';
 const { title, description, active = '' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
-const links = [['/','Início'],['/servicos','Serviços'],['/solucoes','Soluções'],['/industrias','Indústrias'],['/abordagem','Abordagem'],['/sobre','A KORA'],['/precos','Preços'],['/contato','Contato']];
+const links = [['/','Início'],['/servicos','Serviços'],['/solucoes','Soluções'],['/industrias','Segmentos'],['/abordagem','Abordagem'],['/sobre','A KORA'],['/precos','Modelos'],['/contato','Contato']];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -13,40 +13,39 @@ const links = [['/','Início'],['/servicos','Serviços'],['/solucoes','Soluçõe
 <meta property="og:type" content="website" /><meta property="og:site_name" content="KORA Systems" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content="https://kora-systems.vercel.app/images/kora-hero.webp" /><meta name="twitter:card" content="summary_large_image" /><meta name="theme-color" content="#05070D" />
 </head>
 <body class={isHome ? "is-home" : "is-internal"}>
-<div class="demo-bar">Demonstração criada pela ARIAS Tecnologia · o site final fica no domínio da empresa</div>
 <div class="page-transition" aria-hidden="true"><span>KORA</span></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 {isHome && <div class="preloader" aria-hidden="true"><p>Humanos decidem.</p><span class="pct">0%</span><span class="bar"></span></div>}
 <header class="header" id="site-header">
  <div class="header-inner">
-  <a class="brand" href="/" aria-label="KORA Systems - início"><span class="brand-mark">K</span><span>KORA<small>SOFTWARE · IA · PRODUTO</small></span></a>
+  <a class="brand" href="/" aria-label="KORA Systems - início"><span class="brand-mark">K</span><span>KORA<small>IA · WHATSAPP · AUTOMAÇÃO</small></span></a>
   <nav class="nav" aria-label="Navegação principal">
    {links.map(([href,label]) => <div class="nav-item"><a class={active===href?'active':''} href={href}>{label}</a>
     {href==='/servicos' && <div class="mega">
-      <div><h3>[ CONSTRUIR ]</h3><a href="/servicos/desenvolvimento-web-mobile">Software sob medida <span>↗</span></a><a href="/solucoes/mvp">Produto digital <span>↗</span></a></div>
-      <div><h3>[ AUTOMATIZAR ]</h3><a href="/servicos/ia-e-automacao">Agentes de IA <span>↗</span></a><a href="/solucoes/agentes-ia-automacao">Automação comercial <span>↗</span></a></div>
+      <div><h3>[ CONSTRUIR ]</h3><a href="/servicos/ia-e-automacao">Atendimento no WhatsApp <span>↗</span></a><a href="/solucoes/agentes-ia-automacao">Agendamento e follow-up <span>↗</span></a></div>
+      <div><h3>[ AUTOMATIZAR ]</h3><a href="/solucoes/agentes-ia-automacao">Agentes de IA <span>↗</span></a><a href="/servicos/desenvolvimento-web-mobile">Sistema sob medida <span>↗</span></a></div>
       <div><h3>[ VALIDAR ]</h3><a href="/solucoes/validacao-de-ideia">Protótipo testável <span>↗</span></a><a href="/servicos/estrategia-de-produto">Roadmap técnico <span>↗</span></a></div>
-      <div><h3>[ EVOLUIR ]</h3><a href="/abordagem">Método KORA <span>↗</span></a><a href="/contato">Iniciar Teste Gratuito <span>↗</span></a></div>
+      <div><h3>[ EVOLUIR ]</h3><a href="/abordagem">Método KORA <span>↗</span></a><a href="/contato">Pedir diagnóstico <span>↗</span></a></div>
     </div>}
    </div>)}
   </nav>
-  <div class="header-actions"><a class="pill white" href="/contato"><span class="dot"></span>Iniciar Teste Gratuito <span class="arrow">↗</span></a></div>
+  <div class="header-actions"><a class="pill white" href="/contato"><span class="dot"></span>Pedir diagnóstico <span class="arrow">↗</span></a></div>
   <button id="menu-button" aria-label="Abrir menu" aria-expanded="false">☰</button>
  </div>
 </header>
-<div id="mobile-menu" class="mobile-menu">{links.map(([href,label])=><a href={href}>{label}</a>)}<a href="/contato">Iniciar Teste Gratuito ↗</a></div>
+<div id="mobile-menu" class="mobile-menu">{links.map(([href,label])=><a href={href}>{label}</a>)}<a href="/contato">Pedir diagnóstico ↗</a></div>
 <slot />
-<div class="modal" id="modal-brief" role="dialog" aria-modal="true" aria-label="Enviar um brief"><button class="modal-close" data-close-modal aria-label="Fechar">×</button><div class="modal-split"><div class="modal-dark"><p class="eyebrow">[ BRIEF ]</p><h2>Conte o problema.</h2><div class="terminal" data-terminal><span>$ kora brief</span><span>aguardando contexto</span><span>humano revisa_</span></div></div><form id="brief-form" class="modal-form"><label>Nome<input name="nome" required></label><label>E-mail<input name="email" type="email" required></label><label>Preciso de</label><div class="chip-select"><button type="button" class="selected">Software</button><button type="button">Agente de IA</button><button type="button">Produto</button><button type="button">Automação</button></div><label>Brief<textarea name="brief" rows="4"></textarea></label><button class="pill black" type="submit"><span class="dot"></span>Enviar por e-mail <span class="arrow">↗</span></button></form><div class="pixel-side"></div></div></div>
+<div class="modal" id="modal-brief" role="dialog" aria-modal="true" aria-label="Enviar um brief"><button class="modal-close" data-close-modal aria-label="Fechar">×</button><div class="modal-split"><div class="modal-dark"><p class="eyebrow">[ BRIEF ]</p><h2>Conte o problema.</h2><div class="terminal" data-terminal><span>$ kora brief</span><span>aguardando contexto</span><span>humano revisa_</span></div></div><form id="brief-form" class="modal-form"><label>Nome<input name="nome" required></label><label>E-mail<input name="email" type="email" required></label><label>Preciso de</label><div class="chip-select"><button type="button" class="selected">Atendimento no WhatsApp</button><button type="button">Agendamento</button><button type="button">Follow-up</button><button type="button">Sistema sob medida</button></div><label>Brief<textarea name="brief" rows="4"></textarea></label><button class="pill black" type="submit"><span class="dot"></span>Enviar pelo WhatsApp <span class="arrow">↗</span></button></form><div class="pixel-side"></div></div></div>
 <div class="modal" id="modal-match" role="dialog" aria-modal="true" aria-label="Encontrar meu caminho"><button class="modal-close" data-close-modal aria-label="Fechar">×</button><div class="modal-split"><div class="modal-dark"><p class="eyebrow">[ MATCH KORA ]</p><h2>Qual caminho combina?</h2><div class="terminal" data-terminal><span id="match-terminal">$ kora match</span><span>7 perguntas rápidas</span><span>resultado imediato_</span></div></div><div class="modal-form quiz"><div class="quiz-progress"><span id="quiz-bar"></span></div><p class="mono" id="quiz-count">01 / 07</p><h3 id="quiz-question"></h3><div id="quiz-options"></div><p id="quiz-result" class="success hidden"></p></div><div class="pixel-side"></div></div></div>
 
 <footer class="footer">
  <div class="shell footer-grid">
-  <div class="footer-cell"><a class="brand" href="/"><span class="brand-mark">K</span><span>KORA<small>SOFTWARE · IA · PRODUTO</small></span></a><h2>Menos chute.<br>Mais produto.</h2><p>Software com julgamento humano e velocidade de máquina.</p></div>
-  <a class="footer-cell" href="/servicos"><h3>[ SOLUÇÕES ]</h3><p>Software sob medida<br>Agentes de IA<br>Produto digital<br>Automação comercial</p></a>
-  <a class="footer-cell" href="/sobre"><h3>[ A KORA ]</h3><p>Método<br>Equipe sênior<br>Princípios<br>Alcance global</p></a>
-  <a class="footer-cell" href="/contato"><h3>[ COMEÇAR ]</h3><p>Iniciar Teste Gratuito<br>Enviar um brief<br>Falar com a KORA<br>ariastecnologias@gmail.com</p></a>
+  <div class="footer-cell"><a class="brand" href="/"><span class="brand-mark">K</span><span>KORA<small>IA · WHATSAPP · AUTOMAÇÃO</small></span></a><h2>Menos espera.<br>Mais atendimento.</h2><p>IA para empresas no Brasil e no exterior, com atendimento remoto e julgamento humano.</p></div>
+  <a class="footer-cell" href="/servicos"><h3>[ SOLUÇÕES ]</h3><p>Atendimento no WhatsApp<br>Agendamento<br>Follow-up<br>Sistema sob medida</p></a>
+  <a class="footer-cell" href="/sobre"><h3>[ A KORA ]</h3><p>Método<br>Princípios<br>Quem conduz<br>Brasil e remoto</p></a>
+  <div class="footer-cell"><h3>[ COMEÇAR ]</h3><p><a href="/contato">Pedir diagnóstico</a><br><a href="https://wa.me/5592982375858" target="_blank" rel="noopener">WhatsApp +55 92 98237-5858</a><br><a href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a></p></div>
  </div>
- <div class="shell footer-bottom"><span>KORA SYSTEMS — EMPRESA FICTÍCIA</span><span><a href="/termos">Termos</a> · <a href="/privacidade">Privacidade</a> · Prévia ARIAS Tecnologia · ariastecnologias@gmail.com</span></div>
+ <div class="shell footer-bottom"><span>KORA SYSTEMS · UMA INICIATIVA DA ARIAS TECNOLOGIA</span><span><a href="/termos">Termos</a> · <a href="/privacidade">Privacidade</a> · <a href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a> · <a href="https://wa.me/5592982375858" target="_blank" rel="noopener">+55 92 98237-5858</a></span></div>
 </footer>
 <script>import '../scripts/main.js';</script>
 </body></html>

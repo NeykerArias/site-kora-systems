@@ -1,15 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Contato | KORA Systems" description="Inicie o teste gratuito e envie um brief para a KORA Systems." active="/contato">
+<Layout title="Contato | KORA Systems" description="Peça um diagnóstico de atendimento e agendamento no WhatsApp com a KORA Systems." active="/contato">
 <main><section class="contact-layout" data-theme="dark"><div class="shell" style="display:contents">
-<div class="reveal" style="grid-column:1"><p class="eyebrow">[ INICIAR TESTE GRATUITO ]</p><h1>Envie<br>o brief.</h1><p style="color:#AEB9C9;line-height:1.8;font-size:1.12rem;max-width:620px">Conte o problema, a ideia ou o processo repetitivo. A solicitação abre no seu e-mail pronta para enviar.</p></div>
+<div class="reveal" style="grid-column:1"><p class="eyebrow">[ PEDIR DIAGNÓSTICO ]</p><h1>Conte como<br>você atende.</h1><p style="color:#AEB9C9;line-height:1.8;font-size:1.12rem;max-width:620px">Conte como chegam as mensagens e os agendamentos hoje. Ao enviar, abrimos o WhatsApp com a mensagem pronta. Se preferir: <a href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a> · <a href="https://wa.me/5592982375858" target="_blank" rel="noopener">+55 92 98237-5858</a>.</p></div>
 <form id="contact-form" class="contact-form reveal">
 <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
 <label>Empresa<input name="empresa" required autocomplete="organization" placeholder="Nome da empresa"></label>
 <label>E-mail<input name="email" required type="email" autocomplete="email" placeholder="voce@empresa.com.br"></label>
-<label>Quero construir<select name="interesse"><option>Software sob medida</option><option>Agente de IA</option><option>Produto digital</option><option>Automação comercial</option><option>Ainda não sei</option></select></label>
-<label>Brief<textarea name="brief" rows="4" placeholder="Qual problema precisa sair do caminho?"></textarea></label>
-<button class="pill black" type="submit"><span class="dot"></span>Iniciar Teste Gratuito <span class="arrow">↗</span></button>
-<p id="form-success" class="success hidden">Abrimos seu e-mail com a solicitação preenchida para envio.</p>
+<label>Quero automatizar<select name="interesse"><option>Atendimento no WhatsApp</option><option>Agendamento</option><option>Follow-up e lembretes</option><option>Sistema sob medida</option><option>Ainda não sei</option></select></label>
+<label>Como é hoje<textarea name="brief" rows="4" placeholder="Quantas mensagens por dia? Onde trava: resposta, agenda, follow-up?"></textarea></label>
+<button class="pill black" type="submit"><span class="dot"></span>Pedir diagnóstico <span class="arrow">↗</span></button>
+<p id="form-success" class="success hidden">Abrimos o WhatsApp com a solicitação preenchida para envio.</p>
 </form></div></section></main></Layout>
