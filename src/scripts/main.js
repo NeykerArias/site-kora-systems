@@ -40,7 +40,8 @@ const services=$('.services-pin');
 if(services&&panels.length&&innerWidth>1100&&!reduce){ScrollTrigger.create({trigger:services,start:'top top',end:'bottom bottom',onUpdate:self=>setPanel(Math.min(panels.length-1,Math.floor(self.progress*panels.length)))});}
 // Chips parallax + stack scale
 $$('.chip').forEach((chip,i)=>{if(!reduce)gsap.to(chip,{y:(i+1)*-46,ease:'none',scrollTrigger:{trigger:chip.parentElement,start:'top bottom',end:'bottom top',scrub:1}});});
-$$('.stack-card').forEach((card,i,cards)=>{if(i===cards.length-1||reduce)return;gsap.to(card,{scale:.96,filter:'brightness(.72)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top top+=120',scrub:1}});});
+$$('.stack-card').forEach((card,i,cards)=>{if(i===cards.length-1||reduce)return;gsap.to(card,{scale:.985,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top top+=120',scrub:1}});});
+$$('.stack-card').forEach(card=>{if(reduce)return;gsap.fromTo(card.children,{y:26,opacity:.35},{y:0,opacity:1,duration:.8,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 84%'}});});
 $$('.stack-image img').forEach(img=>{if(!reduce)gsap.fromTo(img,{y:-34},{y:34,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:1}});});
 // Journey orbit + diagramas orbitais: rotação lenta contínua, acompanhando o scroll suavemente
 const stages=$$('.stage'),orbit=$('#orbit-ring'),labels=$$('.orbit-label'),strip=$('.progress-strip');

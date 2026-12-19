@@ -102,3 +102,17 @@ html,body{overflow-x:clip}
 .orbit-ring{transition:none}
 .orbit-label,.mini-orbit span,.stage-orbit-index span,.orbit-diagram span{will-change:transform}
 @media(prefers-reduced-motion:reduce){.orbit-label,.mini-orbit span,.stage-orbit-index span,.orbit-diagram span{will-change:auto}}
+
+/* Serviços: texto legível sempre — sem aba preta ao rolar */
+.stack-card{box-shadow:0 24px 70px rgba(0,0,0,.16);will-change:transform}
+.stack-card.black{background:#111;color:#fff}
+.stack-card.black .mono{color:#7dd3fc}
+.stack-card.black h3,.stack-card.black a{color:#fff}
+.stack-card.black .hair-list li{border-color:#333}
+.stack-card.black .hair-list li:hover{background:#1e293b;color:#fff;padding-left:14px}
+.stack-card.white{background:#fff;color:#111}
+.stack-card.white .mono{color:#2563eb}
+.stack-card.white .hair-list li:hover{background:#f1f5f9;color:#111}
+.stack-card a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:6px}
+.word-reveal span{opacity:.34}
+@media(prefers-reduced-motion:reduce){.stack-card{will-change:auto}.word-reveal span{opacity:1}}
